@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad6e33197d44dd24b9f6ec6ccb74b92c, type: 3}
+  m_Name: Pistol
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: "\u624B\u67AA"
+  weaponType: 0
+  damage: 10
+  bulletSpeed: 30
+  bulletCount: 1
+  fireRate: 0.4
+  spreadAngle: 3
+  magazineSize: 0
+  maxAmmo: 0
+  ammoCapacity: 0
+  fireRange: 15
+  bulletBehavior: 0
+  bounceCount: 0
+  bounceRange: 5
+  homingStrength: 4
+  pierceCount: 0
+  explosionRadius: 3

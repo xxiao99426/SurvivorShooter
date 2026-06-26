@@ -1,0 +1,1027 @@
+fileFormatVersion: 2
+guid: 4594cf88ff129504798e2499ec5bb966
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5108491279943385348
+    second: tank_idle_0
+  - first:
+      213: 8635391913710152036
+    second: tank_idle_1
+  - first:
+      213: -9201801206006483686
+    second: tank_idle_2
+  - first:
+      213: 3755697330072720498
+    second: tank_idle_3
+  - first:
+      213: -6118158266241102304
+    second: tank_idle_4
+  - first:
+      213: -238850664100996372
+    second: tank_idle_5
+  - first:
+      213: -3871844042821079008
+    second: tank_idle_6
+  - first:
+      213: 4483946857648052736
+    second: tank_idle_7
+  - first:
+      213: 2096098520817869490
+    second: tank_idle_8
+  - first:
+      213: -9094676109582031445
+    second: tank_idle_9
+  - first:
+      213: 4520088767083018503
+    second: tank_idle_10
+  - first:
+      213: -4632674536914765788
+    second: tank_idle_11
+  - first:
+      213: 1102231373821168709
+    second: tank_idle_12
+  - first:
+      213: 2731764336609921286
+    second: tank_idle_13
+  - first:
+      213: -7617890690041763289
+    second: tank_idle_14
+  - first:
+      213: 7942137478378791420
+    second: tank_idle_15
+  - first:
+      213: -8310426903048796980
+    second: tank_idle_16
+  - first:
+      213: -5826366419033258504
+    second: tank_idle_17
+  - first:
+      213: 2997519467533840360
+    second: tank_idle_18
+  - first:
+      213: 3796628687733011390
+    second: tank_idle_19
+  - first:
+      213: 6619414555066797045
+    second: tank_idle_20
+  - first:
+      213: 5484470668726895992
+    second: tank_idle_21
+  - first:
+      213: 4545564843928074638
+    second: tank_idle_22
+  - first:
+      213: -6586826186451174565
+    second: tank_idle_23
+  - first:
+      213: 3653221861054667656
+    second: tank_idle_24
+  - first:
+      213: -4931559443901056173
+    second: tank_idle_25
+  - first:
+      213: 6152089093167226743
+    second: tank_idle_26
+  - first:
+      213: -3148481748614274644
+    second: tank_idle_27
+  - first:
+      213: -6985916315559345336
+    second: tank_idle_28
+  - first:
+      213: 3864267940842141840
+    second: tank_idle_29
+  - first:
+      213: -8208223164977792728
+    second: tank_idle_30
+  - first:
+      213: 3398695029690477088
+    second: tank_idle_31
+  - first:
+      213: -91575092360759987
+    second: tank_idle_32
+  - first:
+      213: 4300085556716118075
+    second: tank_idle_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tank_idle_0
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 407
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401c43fc0c105e640800000000000000
+      internalID: 5108491279943385348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_1
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 369
+        width: 42
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46969f8713317d770800000000000000
+      internalID: 8635391913710152036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_2
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 407
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15f83e6e82ac4080800000000000000
+      internalID: -9201801206006483686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_3
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 384
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2741edab2daee1430800000000000000
+      internalID: 3755697330072720498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_4
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 384
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e4415e87fe71ba0800000000000000
+      internalID: -6118158266241102304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_5
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 298
+        width: 73
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cead4e3269e6facf0800000000000000
+      internalID: -238850664100996372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_6
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 103
+        width: 207
+        height: 261
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020ffe16b52744ac0800000000000000
+      internalID: -3871844042821079008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_7
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 302
+        width: 76
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a57d9f8ed2a3e30800000000000000
+      internalID: 4483946857648052736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_8
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 297
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b22293cf76d61d10800000000000000
+      internalID: 2096098520817869490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_9
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 294
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5a125934839c180800000000000000
+      internalID: -9094676109582031445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_10
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 294
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709773309c49abe30800000000000000
+      internalID: 4520088767083018503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_11
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 234
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428b23bbd0f65bfb0800000000000000
+      internalID: -4632674536914765788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_12
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 172
+        width: 77
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54cc6e83899eb4f00800000000000000
+      internalID: 1102231373821168709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_13
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 172
+        width: 78
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60907bdc03d29e520800000000000000
+      internalID: 2731764336609921286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_14
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 152
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a2e4a57c0d74690800000000000000
+      internalID: -7617890690041763289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_15
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 151
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1a51415f3283e60800000000000000
+      internalID: 7942137478378791420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_16
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 111
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc44def13ce6bac80800000000000000
+      internalID: -8310426903048796980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_17
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 52
+        width: 44
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5024e7c96942fa0800000000000000
+      internalID: -5826366419033258504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_18
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 52
+        width: 49
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef2cadf214599920800000000000000
+      internalID: 2997519467533840360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_19
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 94
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb332641da550b430800000000000000
+      internalID: 3796628687733011390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_20
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 94
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb8ec77772ecdb50800000000000000
+      internalID: 6619414555066797045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_21
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 94
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8750486e301cc1c40800000000000000
+      internalID: 5484470668726895992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_22
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 87
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8936d16427151f30800000000000000
+      internalID: 4545564843928074638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_23
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 85
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b365f5b74e694a0800000000000000
+      internalID: -6586826186451174565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_24
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 88
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bdad15de9d2b230800000000000000
+      internalID: 3653221861054667656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_25
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 94
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35bfd8570d49f8bb0800000000000000
+      internalID: -4931559443901056173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_26
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 93
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f99c06f6c906550800000000000000
+      internalID: 6152089093167226743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_27
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 94
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1ab00f7885e44d0800000000000000
+      internalID: -3148481748614274644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_28
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 77
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843ca7cbf1a0d0f90800000000000000
+      internalID: -6985916315559345336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_29
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09873dae733a0a530800000000000000
+      internalID: 3864267940842141840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_30
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 76
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 829bd5e3588861e80800000000000000
+      internalID: -8208223164977792728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_31
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 68
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a26985f179a2f20800000000000000
+      internalID: 3398695029690477088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_32
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 67
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45309d40f8aabef0800000000000000
+      internalID: -91575092360759987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_idle_33
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 55
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b302adfe709fcab30800000000000000
+      internalID: 4300085556716118075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tank_idle_0: 5108491279943385348
+      tank_idle_1: 8635391913710152036
+      tank_idle_10: 4520088767083018503
+      tank_idle_11: -4632674536914765788
+      tank_idle_12: 1102231373821168709
+      tank_idle_13: 2731764336609921286
+      tank_idle_14: -7617890690041763289
+      tank_idle_15: 7942137478378791420
+      tank_idle_16: -8310426903048796980
+      tank_idle_17: -5826366419033258504
+      tank_idle_18: 2997519467533840360
+      tank_idle_19: 3796628687733011390
+      tank_idle_2: -9201801206006483686
+      tank_idle_20: 6619414555066797045
+      tank_idle_21: 5484470668726895992
+      tank_idle_22: 4545564843928074638
+      tank_idle_23: -6586826186451174565
+      tank_idle_24: 3653221861054667656
+      tank_idle_25: -4931559443901056173
+      tank_idle_26: 6152089093167226743
+      tank_idle_27: -3148481748614274644
+      tank_idle_28: -6985916315559345336
+      tank_idle_29: 3864267940842141840
+      tank_idle_3: 3755697330072720498
+      tank_idle_30: -8208223164977792728
+      tank_idle_31: 3398695029690477088
+      tank_idle_32: -91575092360759987
+      tank_idle_33: 4300085556716118075
+      tank_idle_4: -6118158266241102304
+      tank_idle_5: -238850664100996372
+      tank_idle_6: -3871844042821079008
+      tank_idle_7: 4483946857648052736
+      tank_idle_8: 2096098520817869490
+      tank_idle_9: -9094676109582031445
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
