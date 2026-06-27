@@ -10,8 +10,10 @@ public class HomeManager : MonoBehaviour
     [SerializeField] private GameObject arsenalPanel;
     [SerializeField] private GameObject upgradePanel;
     [SerializeField] private GameObject questPanel;
+    [SerializeField] private GameObject equipmentPanel;
     [SerializeField] private Text goldText;
-    [SerializeField] private GameObject[] interactables;   // 拖四个交互物进来
+    [SerializeField] private GameObject[] interactables;
+    [SerializeField] private Text hintText;               // 屏幕提示文字
 
     private Rigidbody2D rb;
     private GameObject openPanel;
@@ -26,6 +28,7 @@ public class HomeManager : MonoBehaviour
         if (arsenalPanel != null) arsenalPanel.SetActive(false);
         if (upgradePanel != null) upgradePanel.SetActive(false);
         if (questPanel != null) questPanel.SetActive(false);
+        if (equipmentPanel != null) equipmentPanel.SetActive(false);
     }
 
     void Update()
@@ -55,15 +58,13 @@ public class HomeManager : MonoBehaviour
             if (d < nearest) { nearest = d; nearbyObject = obj; }
         }
 
-        // 显示/隐藏靠近提示
-        foreach (var obj in interactables)
+        // 屏幕提示
+        if (hintText != null)
         {
-            if (obj == null) continue;
-            var hint = obj.transform.Find("Hint");
-            if (hint == null) continue;
-            bool show = (nearbyObject == obj && openPanel == null);
-            if (hint.gameObject.activeSelf != show)
-                hint.gameObject.SetActive(show);
+            if (nearbyObject != null && openPanel == null)
+                hintText.text = nearbyObject.name;
+            else
+                hintText.text = "";
         }
 
         // F键
@@ -91,6 +92,7 @@ public class HomeManager : MonoBehaviour
             case "Arsenal": OpenPanel(arsenalPanel); break;
             case "UpgradeStation": OpenPanel(upgradePanel); break;
             case "QuestBoard": OpenPanel(questPanel); break;
+            case "EquipmentStation": OpenPanel(equipmentPanel); break;
         }
     }
 
@@ -106,6 +108,7 @@ public class HomeManager : MonoBehaviour
         if (arsenalPanel != null) arsenalPanel.SetActive(false);
         if (upgradePanel != null) upgradePanel.SetActive(false);
         if (questPanel != null) questPanel.SetActive(false);
+        if (equipmentPanel != null) equipmentPanel.SetActive(false);
         openPanel = null;
     }
 

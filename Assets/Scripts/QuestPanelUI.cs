@@ -1,37 +1,39 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 
 /// <summary>
-/// 任务面板 UI — 挂在家里的 QuestPanel 物体上。
-/// 显示今日 3 个任务进度，按数字键 1-3 领奖。
+/// 任务面板 — 每日任务进度 + 领奖 + 每日碎片领取。
 /// </summary>
 public class QuestPanelUI : MonoBehaviour
 {
     [SerializeField] private Text contentText;
     [SerializeField] private Text goldText;
+    [SerializeField] private Text fragmentText;
+    [SerializeField] private Button[] claimBtns = new Button[3];   // 领任务奖励
+    [SerializeField] private Button[] adFragBtns = new Button[3];   // 领碎片
 
     private DailyQuest[] quests;
 
-    void OnEnable()
-    {
-        Refresh();
-    }
+    void OnEnable() { Refresh(); }
 
-    void Update()
+    void Start()
     {
-        var kb = Keyboard.current;
-        if (kb == null) return;
-
         for (int i = 0; i < 3; i++)
         {
-            Key key = i switch { 0 => Key.Digit1, 1 => Key.Digit2, 2 => Key.Digit3, _ => Key.None };
-            if (kb[key].wasPressedThisFrame)
-            {
-                TryClaim(i);
-                break;
-            }
+            int idx = i;
+            if (claimBtns[i] != null)
+                claimBtns[i].onClick.AddListener(() => TryClaim(idx));
+            if (adFragBtns[i] != null)
+                adFragBtns[i].onClick.AddListener(() => ClaimFrag(idx));
         }
+    }
+
+    void ClaimFrag(int index)
+    {
+        EquipmentManager em = EquipmentManager.Instance;
+        if (em == null) return;
+        em.GetAdFragmentReward(index);
+        Refresh();
     }
 
     void TryClaim(int index)
@@ -42,12 +44,10 @@ public class QuestPanelUI : MonoBehaviour
         int reward = DailyQuestData.ClaimReward(index);
         if (reward > 0)
         {
-            int savedGold = PlayerPrefs.GetInt("Gold", 0);
-            PlayerPrefs.SetInt("Gold", savedGold + reward);
+            PlayerPrefs.SetInt("Gold", PlayerPrefs.GetInt("Gold", 0) + reward);
             PlayerPrefs.Save();
         }
 
-        // 检查三个全领完 → 额外奖励（每天一次）
         if (DailyQuestData.AllThreeClaimed() && PlayerPrefs.GetInt("Quest_Bonus", 0) == 0)
         {
             PlayerPrefs.SetInt("Quest_Bonus", 1);
@@ -63,49 +63,48 @@ public class QuestPanelUI : MonoBehaviour
         quests = DailyQuestData.GetTodayQuests();
         int gold = PlayerPrefs.GetInt("Gold", 0);
 
-        if (goldText != null)
-            goldText.text = "金币: " + gold;
+        if (goldText != null) goldText.text = "Gold: " + gold;
 
         if (contentText == null) return;
 
-        string text = "<b>== 每日任务 ==</b>\n\n";
+        string text = "<b>== Daily Quests ==</b>\n\n";
 
         for (int i = 0; i < quests.Length; i++)
         {
             var q = quests[i];
-            string statusLine;
-
             switch (q.state)
             {
                 case QuestState.Active:
-                    float pct = q.target > 0 ? (float)q.progress / q.target : 0;
-                    string bar = MakeBar(pct);
-                    statusLine = string.Format("[{0}] {1}  {2}  {3}/{4}\n",
-                        i + 1, DailyQuestData.GetSlotName(i), bar, q.progress, q.target);
+                    text += string.Format("{0}  {1}/{2}\n", DailyQuestData.GetSlotName(i), q.progress, q.target);
+                    if (claimBtns[i] != null) claimBtns[i].gameObject.SetActive(false);
                     break;
-
                 case QuestState.Completed:
-                    statusLine = string.Format("[{0}] {1}  <color=#00FF00>完成! 领 {2} 金币</color>\n",
-                        i + 1, DailyQuestData.GetSlotName(i), q.reward);
+                    text += string.Format("<color=#0f0>{0}  Done! +{1}g</color>\n", DailyQuestData.GetSlotName(i), q.reward);
+                    if (claimBtns[i] != null) claimBtns[i].gameObject.SetActive(true);
                     break;
-
-                default: // Claimed
-                    statusLine = string.Format("[{0}] {1}  <color=#888888>已领取</color>\n",
-                        i + 1, DailyQuestData.GetSlotName(i));
+                default:
+                    text += string.Format("<color=#888>{0}  Claimed</color>\n", DailyQuestData.GetSlotName(i));
+                    if (claimBtns[i] != null) claimBtns[i].gameObject.SetActive(false);
                     break;
             }
-            text += statusLine;
         }
 
-        text += "\n<size=12>按 1-3 领奖  |  每天 0 点刷新</size>";
-        contentText.text = text;
-    }
+        // 每日碎片
+        EquipmentManager em = EquipmentManager.Instance;
+        if (em != null && fragmentText != null)
+            fragmentText.text = "Frag: " + em.Fragment;
 
-    string MakeBar(float pct)
-    {
-        int blocks = Mathf.RoundToInt(pct * 8);
-        string filled = new string('█', blocks);
-        string empty  = new string('░', 8 - blocks);
-        return filled + empty;
+        text += "\n<b>== Daily Fragments ==</b>\n";
+        int[] rewards = { 20, 40, 80 };
+        for (int i = 0; i < 3; i++)
+        {
+            string key = "AdFragment_" + i + "_" + System.DateTime.Now.ToString("yyyyMMdd");
+            bool claimed = PlayerPrefs.GetInt(key, 0) == 1;
+            text += claimed ? string.Format("<color=#888>Slot{0} Claimed</color>\n", i + 1)
+                            : string.Format("<color=#FFD700>Slot{0}  +{1}</color>\n", i + 1, rewards[i]);
+            if (adFragBtns[i] != null) adFragBtns[i].gameObject.SetActive(!claimed);
+        }
+
+        contentText.text = text;
     }
 }

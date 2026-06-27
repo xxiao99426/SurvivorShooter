@@ -128,10 +128,24 @@ public class PlayerController : MonoBehaviour
             // 永久强化：在 currentHealth = maxHealth 之前应用
             ApplyPermanentUpgrades();
             currentHealth = maxHealth;
-            grenadeCount = 1;
+            // 装备系统：手雷数
+            EquipmentManager eq = FindAnyObjectByType<EquipmentManager>();
+            grenadeCount = (eq != null) ? eq.GetGrenadeCount() : 1;
             float permAmmoMult = 1f + PermanentUpgradeConfig.GetTotalBonus(PermanentUpgradeConfig.PermType.Ammo);
             foreach (var weapon in allWeapons)
                 weaponAmmo[weapon.weaponType] = Mathf.RoundToInt(weapon.ammoCapacity * permAmmoMult);
+            // 装备：开局给已解锁的特殊枪
+            for (int si = 0; si < 3; si++)
+            {
+                if (ArsenalPanel.IsSpecialWeaponUnlocked(si) || PlayerPrefs.GetInt("TrialWeapon_Active", 0) == 1)
+                {
+                    if (specialWeapons != null && si < specialWeapons.Length && specialWeapons[si] != null)
+                    {
+                        int initAmmo = specialWeapons[si].ammoCapacity;
+                        AddSpecialWeapon(si, initAmmo);
+                    }
+                }
+            }
         }
 
         currentWeaponIndex = 0;
@@ -384,7 +398,16 @@ public class PlayerController : MonoBehaviour
         {
             int current = weaponAmmo[weapon.weaponType];
             if (current <= 0)
-                return;                             // 卡壳，不发射
+            {
+                // 装备：弹药箱自动补满
+                EquipmentManager eq2 = FindAnyObjectByType<EquipmentManager>();
+                if (eq2 != null && eq2.HasAmmoBoxEquipped() && eq2.ConsumeItem(ItemType.AmmoBox))
+                {
+                    weaponAmmo[weapon.weaponType] = weapon.ammoCapacity;
+                    UpdateAmmoText();
+                }
+                else return;
+            }
             weaponAmmo[weapon.weaponType] = current - 1;
             UpdateAmmoText();
         }
@@ -558,6 +581,19 @@ public class PlayerController : MonoBehaviour
     {
         if (invincibleTimer > 0f) return;   // 无敌帧
         currentHealth -= damage;
+
+        // 装备：血量<30%自动用急救包
+        int effectiveMax = maxHealth + (upgrades != null ? upgrades.MaxHealthBonus : 0);
+        if (currentHealth > 0 && currentHealth < effectiveMax * 0.3f)
+        {
+            EquipmentManager eq3 = FindAnyObjectByType<EquipmentManager>();
+            if (eq3 != null && eq3.HasMedkitEquipped() && eq3.ConsumeItem(ItemType.Medkit))
+            {
+                currentHealth = effectiveMax;
+                UpdateHPText();
+            }
+        }
+
         invincibleTimer = 0.3f;
         UpdateHPText();
         audioSource.PlayOneShot(hurtClip);
@@ -886,7 +922,10 @@ public class PlayerController : MonoBehaviour
         GameObject go = Instantiate(grenadePrefab, firePoint.position, Quaternion.identity);
         Grenade grenade = go.GetComponent<Grenade>();
         if (grenade != null)
-            grenade.Throw(transform.up);
+        {
+            Vector2 dir = gunTransform != null ? gunTransform.up : transform.up;
+            grenade.Throw(dir);
+        }
     }
 
     void UpdateGrenadeText()
