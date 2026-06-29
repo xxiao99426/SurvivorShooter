@@ -54,7 +54,7 @@ public class SpriteAnim : MonoBehaviour
             if (shootTimer <= 0f)
             {
                 shooting = false;
-                if (barrelRenderer != null) barrelRenderer.enabled = false;
+                // 武器层常驻可见——开火结束不再隐藏枪
             }
             return;
         }

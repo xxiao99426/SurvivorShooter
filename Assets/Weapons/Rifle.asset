@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6e33197d44dd24b9f6ec6ccb74b92c, type: 3}
   m_Name: Rifle
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: "\u6B65\u67AA"
+  weaponName: "Rifle"
   weaponType: 3
   damage: 15
   bulletSpeed: 37

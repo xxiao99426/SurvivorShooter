@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 822086fede283ad4ab59e71aa6bd9a0a, type: 3}
   m_Name: Grenade
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: "手雷"
+  itemName: "Grenade"
   itemType: 0
   icon: {fileID: 21300000, guid: 66be9ea0bce0c8b458510b03d2ce8380, type: 3}
-  description: "每局给3个手雷，屏幕按钮投掷"
+  description: "3 per run, tap to throw"
   price: 160
   isPermanent: 1
   perBattleCount: 3

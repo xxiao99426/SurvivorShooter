@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6e2929604ddb5345a97a5e7d6ff9e9b, type: 3}
   m_Name: Damage
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\u91CD\u5F39\u5934"
-  description: "\u4F24\u5BB3 x1.2"
+  upgradeName: "Heavy Rounds"
+  description: "Damage x1.2"
   upgradeType: 1
   multiplier: 1.2
   intBonus: 0

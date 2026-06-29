@@ -24,4 +24,10 @@ public class WeaponData : ScriptableObject
     public float homingStrength = 4f;      // 追踪转向速度（HomingBounce）
     public int pierceCount;                // 穿透次数（Piercing）
     public float explosionRadius = 3f;     // 爆炸半径（Explosive）
+
+    [Header("手感 / 后坐（武器层用）")]
+    public float recoilKick = 0.15f;       // 开火后坐位移量（霰弹大、冲锋小）
+    public float recoilAngle = 6f;         // 开火枪口上抬角度
+    public float swayDamping = 10f;        // 瞄准迟滞跟随阻尼（越大越跟手，很大≈瞬间贴死）
+    public Sprite barrelSprite;            // 持握枪图（武器层显示；为空则按武器类型回退）
 }

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6e2929604ddb5345a97a5e7d6ff9e9b, type: 3}
   m_Name: MaxAmmo
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\u5F39\u836F\u888B"
-  description: "\u6700\u5927\u5F39\u836F x1.2"
+  upgradeName: "Ammo Pouch"
+  description: "Max Ammo x1.2"
   upgradeType: 7
   multiplier: 1.2
   intBonus: 0

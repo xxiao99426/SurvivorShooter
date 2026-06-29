@@ -9,12 +9,24 @@ public class CurrencyDrop : MonoBehaviour
     [SerializeField] private float lifeTime = 10f;
     [SerializeField] private float magnetRange = 3f;
     [SerializeField] private float magnetSpeed = 25f;       // 快速吸附，玩家不停金币不追着跑
+    [SerializeField] private Sprite goldSprite;             // 金币图
+    [SerializeField] private Sprite fragmentSprite;         // 碎片图
 
     private float timer;
 
     void OnEnable()
     {
         timer = lifeTime;
+        ApplyVisual();
+    }
+
+    /// <summary>按货币类型显示对应的图（金币/碎片）</summary>
+    void ApplyVisual()
+    {
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        if (sr == null) return;
+        Sprite s = currencyType == CurrencyType.Gold ? goldSprite : fragmentSprite;
+        if (s != null) sr.sprite = s;
     }
 
     void Update()
@@ -62,6 +74,7 @@ public class CurrencyDrop : MonoBehaviour
         CurrencyDrop drop = Instantiate(prefab, position, Quaternion.identity);
         drop.currencyType = type;
         drop.amount = amount;
+        drop.ApplyVisual();
         return drop;
     }
 }

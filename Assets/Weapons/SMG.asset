@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6e33197d44dd24b9f6ec6ccb74b92c, type: 3}
   m_Name: SMG
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: "\u51B2\u950B\u67AA"
+  weaponName: "SMG"
   weaponType: 2
   damage: 3
   bulletSpeed: 25

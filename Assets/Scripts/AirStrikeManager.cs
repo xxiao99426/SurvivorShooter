@@ -60,7 +60,7 @@ public class AirStrikeManager : MonoBehaviour
     {
         if (!CanUse(currentWave))
         {
-            ShowHint("呼叫支援冷却中…");
+            ShowHint("Support on cooldown...");
             return;
         }
 
@@ -91,7 +91,7 @@ public class AirStrikeManager : MonoBehaviour
         }
 
         // —— 3. 清屏 ——
-        EnemyChaser[] allEnemies = FindObjectsByType<EnemyChaser>();
+        EnemyChaser[] allEnemies = FindObjectsByType<EnemyChaser>(FindObjectsSortMode.None);
         int killed = 0;
         foreach (var enemy in allEnemies)
         {
@@ -110,7 +110,7 @@ public class AirStrikeManager : MonoBehaviour
             }
         }
 
-        ShowHint("呼叫支援！歼灭 " + killed + " 个敌人");
+        ShowHint("Air support! " + killed + " wiped");
     }
 
     /// <summary>白闪协程：0.3s 全白 + 0.2s 渐消</summary>

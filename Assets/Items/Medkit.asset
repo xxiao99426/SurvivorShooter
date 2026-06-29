@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 822086fede283ad4ab59e71aa6bd9a0a, type: 3}
   m_Name: Medkit
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: "急救包"
+  itemName: "Medkit"
   itemType: 2
   icon: {fileID: 21300000, guid: 3e08b4e6cba414c42bd0afe4ee7a8455, type: 3}
-  description: "血量低于30%时自动回满"
+  description: "Auto-heal below 30% HP"
   price: 30
   isPermanent: 0
   perBattleCount: 1

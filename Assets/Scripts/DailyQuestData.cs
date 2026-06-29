@@ -45,11 +45,11 @@ public static class DailyQuestData
 
     public static readonly Template[] Templates = new Template[]
     {
-        new Template { name = "击杀敌人",   type = QuestType.KillEnemies,  targets = new[]{ 30,  60, 100}, rewards = new[]{30, 50, 80} },
-        new Template { name = "存活波次",   type = QuestType.SurviveWaves, targets = new[]{  5,  10,  15}, rewards = new[]{40, 60, 80} },
-        new Template { name = "主武器击杀", type = QuestType.PrimaryKills, targets = new[]{ 15,  30,  50}, rewards = new[]{30, 50, 70} },
-        new Template { name = "近战击杀",   type = QuestType.MeleeKills,  targets = new[]{  5,  10,  20}, rewards = new[]{40, 60, 80} },
-        new Template { name = "收集金币",   type = QuestType.CollectGold, targets = new[]{ 50, 100, 200}, rewards = new[]{30, 50, 70} },
+        new Template { name = "Kill Enemies",   type = QuestType.KillEnemies,  targets = new[]{ 30,  60, 100}, rewards = new[]{30, 50, 80} },
+        new Template { name = "Survive Waves",   type = QuestType.SurviveWaves, targets = new[]{  5,  10,  15}, rewards = new[]{40, 60, 80} },
+        new Template { name = "Primary Kills", type = QuestType.PrimaryKills, targets = new[]{ 15,  30,  50}, rewards = new[]{30, 50, 70} },
+        new Template { name = "Melee Kills",   type = QuestType.MeleeKills,  targets = new[]{  5,  10,  20}, rewards = new[]{40, 60, 80} },
+        new Template { name = "Collect Gold",   type = QuestType.CollectGold, targets = new[]{ 50, 100, 200}, rewards = new[]{30, 50, 70} },
     };
 
     // ── PlayerPrefs key ──

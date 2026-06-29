@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51b6bf7a5e6a49ee8b306b1d57dc1dca, type: 3}
   m_Name: Tank
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  enemyName: "\u91CD\u88C5\u5175"
+  enemyName: "Tank"
   enemyType: 1
   maxHealth: 12
   speed: 3.5

@@ -6,16 +6,19 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 
 public class PlayerController : MonoBehaviour 
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float moveAccel = 60f;   // 加速度（越大起步越快）
+    [SerializeField] private float moveDecel = 50f;   // 减速度（越大急停越快）
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private Transform gunTransform;         // 枪管——跟鼠标转
     [SerializeField] private int maxHealth = 5;
-    [SerializeField] private Text hpText;
-    [SerializeField] private Text scoreText;
+    [SerializeField] private TMP_Text hpText;
+    [SerializeField] private TMP_Text scoreText;
     [SerializeField] private Text scoreResultText;   // 死亡面板：本次分数
     [SerializeField] private Text highScoreText;     // 死亡面板：最高分
     [SerializeField] private Text goldResultText;    // 死亡面板：金币
@@ -29,6 +32,7 @@ public class PlayerController : MonoBehaviour
     private float recoilTimer;                            // 后坐力计时
     private Vector3 recoilDir;                            // 后坐力方向
     private int facingDir = 1;                            // 朝向：1=右 -1=左
+    private Vector3 gunBaseLocalPos;                      // 枪枢轴初始局部位置（朝向镜像用）
     [SerializeField] private GameObject pausePanel;
     private bool isPaused;
     [SerializeField] private float dashSpeed = 20f;
@@ -40,11 +44,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float shootShakeStrength = 0.15f;
     [SerializeField] private float shootShakeDuration = 0.06f;
     [SerializeField] private float comboTimeout = 2f;   // combo=连杀  Timeout=超时→连杀超时时间
-    [SerializeField] private Text comboText;              // 连杀显示文字
-    [SerializeField] private Text ammoText;               // 弹药显示文字
-    [SerializeField] private Text grenadeText;            // 手雷数量文字
-    [SerializeField] private Text goldText;               // 金币显示
-    [SerializeField] private Text fragmentText;           // 碎片显示
+    [SerializeField] private TMP_Text comboText;              // 连杀显示文字
+    [SerializeField] private TMP_Text ammoText;               // 弹药显示文字
+    [SerializeField] private TMP_Text grenadeText;            // 手雷数量文字
+    [SerializeField] private TMP_Text goldText;               // 金币显示
+    [SerializeField] private TMP_Text fragmentText;           // 碎片显示
     [SerializeField] private GameObject grenadePrefab;   // 手雷预制体
     [SerializeField] private Sprite bulletSpritePistol;   // 手枪子弹精灵
     [SerializeField] private Sprite bulletSpriteShotgun;  // 霰弹子弹精灵
@@ -95,6 +99,10 @@ public class PlayerController : MonoBehaviour
     private float permMagnetMult = 1f;   // 永久强化：磁铁乘数
     private QuestType lastAttackSpecificType; // 任务上报：上一次攻击的类型
 
+    [SerializeField] private MobileControls mobile;          // 触控输入(可不拖,Awake 自动找)
+    private Vector2 lastAimDir = Vector2.right;              // 触控:松开瞄准摇杆时保持的朝向
+    private bool dashRequested;                              // 触控:冲刺按钮请求(FixedUpdate 消费)
+
     void Awake()
     {
         audioSource = GetComponent<AudioSource>();
@@ -103,6 +111,8 @@ public class PlayerController : MonoBehaviour
         upgrades = GetComponent<PlayerUpgrades>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         baseScale = transform.localScale;
+        if (gunTransform != null) gunBaseLocalPos = gunTransform.localPosition;
+        if (mobile == null) mobile = FindAnyObjectByType<MobileControls>();
 
         weaponAmmo = new Dictionary<WeaponType, int>();
         foreach (var weapon in allWeapons)
@@ -268,16 +278,42 @@ public class PlayerController : MonoBehaviour
     {
         if (!canAct) return;   // 升级选卡时冻结操作
 
-        moveInput = controls.Player.Move.ReadValue<Vector2>();
-        Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        Vector2 aimDirection = (mouseWorldPos - (Vector2)transform.position).normalized;
-        // 左右翻转：面朝移动方向，不跟鼠标转
-        if (moveInput.x < -0.1f) facingDir = -1;
-        else if (moveInput.x > 0.1f) facingDir = 1;
+        // 触控优先:移动=左摇杆，瞄准=右摇杆(松手保持上次朝向);无触控时回退键鼠
+        Vector2 aimDirection;
+        if (mobile != null)
+        {
+            moveInput = mobile.Move;
+            if (mobile.Aiming) lastAimDir = mobile.Aim.normalized;
+            aimDirection = lastAimDir;
+        }
+        else
+        {
+            moveInput = controls.Player.Move.ReadValue<Vector2>();
+            Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            aimDirection = (mouseWorldPos - (Vector2)transform.position).normalized;
+        }
+        // 左右翻转：面朝【瞄准】方向（与枪一致），避免"向左走、向右打"的撕裂
+        if (aimDirection.x < -0.1f) facingDir = -1;
+        else if (aimDirection.x > 0.1f) facingDir = 1;
+        // 用 flipX 翻身体（不再用 localScale 取负——修复子物体枪的负缩放镜像 bug）
+        if (spriteRenderer != null) spriteRenderer.flipX = (facingDir < 0);
+        // 瞄左侧时翻枪的 Y，避免枪上下颠倒
+        if (barrelSpriteRenderer != null) barrelSpriteRenderer.flipY = (aimDirection.x < 0f);
 
-        // 枪管跟鼠标转
+        // 枪挂在"前手"一侧：朝左时把枢轴镜像到左边
         if (gunTransform != null)
-            gunTransform.up = aimDirection;
+        {
+            Vector3 gp = gunBaseLocalPos;
+            gp.x = Mathf.Abs(gunBaseLocalPos.x) * facingDir;
+            gunTransform.localPosition = gp;
+        }
+
+        // 枪管带阻尼跟随鼠标（迟滞=有重量、像连在手臂上；swayDamping 很大≈原来的瞬间贴死）
+        if (gunTransform != null)
+        {
+            float damping = (CurrentWeapon != null && CurrentWeapon.swayDamping > 0f) ? CurrentWeapon.swayDamping : 10f;
+            gunTransform.up = Vector3.Slerp(gunTransform.up, (Vector3)aimDirection, 1f - Mathf.Exp(-damping * Time.deltaTime));
+        }
         if (dashCooldownTimer > 0f)
             dashCooldownTimer -= Time.deltaTime;
         if (invincibleTimer > 0f)
@@ -291,7 +327,8 @@ public class PlayerController : MonoBehaviour
                 isDashing = false;
         }
         bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-        if (controls.Player.Attack.IsPressed() && fireTimer <= 0f && !overUI)
+        bool firePressed = mobile != null ? mobile.Aiming : controls.Player.Attack.IsPressed();
+        if (firePressed && fireTimer <= 0f && !overUI)
         {
             WeaponData wp = CurrentWeapon;
             if (wp != null && wp.weaponType == WeaponType.Melee)
@@ -370,6 +407,26 @@ public class PlayerController : MonoBehaviour
         // ESC → 暂停
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             TogglePause();
+
+        // ── 触控动作按钮(屏幕按钮 onClick → MobileControls.Trigger*)──
+        if (mobile != null)
+        {
+            if (mobile.ConsumeSwitch())                    CyclePrimary();
+            if (mobile.ConsumeMelee() && meleeTimer <= 0f) MeleeAttack();
+            if (mobile.ConsumeGrenade())                   ThrowGrenade();
+            if (mobile.ConsumePickup())                    PickupNearbyWeapon();
+            if (mobile.ConsumePause())                     TogglePause();
+            if (mobile.ConsumeAirstrike())
+            {
+                AirStrikeManager air = FindAnyObjectByType<AirStrikeManager>();
+                if (air != null)
+                {
+                    WaveSpawner ws2 = FindAnyObjectByType<WaveSpawner>();
+                    air.TryCall(ws2 != null ? ws2.CurrentWave : 1);
+                }
+            }
+            if (mobile.ConsumeDash()) dashRequested = true;
+        }
         meleeTimer -= Time.deltaTime;
 
     }
@@ -514,8 +571,9 @@ public class PlayerController : MonoBehaviour
         if (!canAct) { rb.linearVelocity = Vector2.zero; return; }  // 升级选卡时冻结移动
 
         // 冲刺输入在 FixedUpdate 处理，无敌帧和物理同帧生效
-        if (controls.Player.Sprint.WasPressedThisFrame() && dashCooldownTimer <= 0f && moveInput != Vector2.zero)
+        if ((dashRequested || controls.Player.Sprint.WasPressedThisFrame()) && dashCooldownTimer <= 0f && moveInput != Vector2.zero)
         {
+            dashRequested = false;
             isDashing = true;
             dashTimer = dashDuration;
             dashCooldownTimer = dashCooldown;
@@ -533,15 +591,26 @@ public class PlayerController : MonoBehaviour
         {
             float baseSpeed = moveSpeed * (upgrades != null ? upgrades.MoveSpeedMult : 1f);
             float currentSpeed = speedBoostTimer > 0f ? baseSpeed * 1.5f : baseSpeed;
-            rb.linearVelocity = moveInput * currentSpeed;
+            Vector2 targetVel = moveInput * currentSpeed;
+            // 加减速：起步快、急停略缓，给移动重量感（不再瞬间满速/急停）
+            float rate = moveInput.sqrMagnitude > 0.01f ? moveAccel : moveDecel;
+            rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVel, rate * Time.fixedDeltaTime);
         }
 
         // ── 视觉反馈 ──
-        Vector3 targetScale = new Vector3(baseScale.x * facingDir, baseScale.y, baseScale.z);
+        // 朝向已由 flipX 处理（见 Update）；scale.x 始终保持正，避免负缩放镜像 bug
+        Vector3 targetScale = new Vector3(Mathf.Abs(baseScale.x), baseScale.y, baseScale.z);
 
-        // 移动微弹：走路时Y轴小幅波动
+        // 走路：上下弹动 + 左右摇摆（让移动"活"起来，不再像静图平移；不依赖走路帧差异）
+        float walkTilt = 0f;
         if (moveInput.magnitude > 0.1f && !isDashing)
-            targetScale.y = baseScale.y * (1f + Mathf.Sin(Time.time * 20f) * 0.04f);
+        {
+            float w = Time.time * 11f;                              // 步频
+            float bob = Mathf.Abs(Mathf.Sin(w));                   // 0..1 上下
+            targetScale.y = baseScale.y * (1f + bob * 0.13f);      // 抬起拉高（幅度加大）
+            targetScale.x = Mathf.Abs(baseScale.x) * (1f - bob * 0.07f); // 抬起时略收
+            walkTilt = Mathf.Sin(w * 0.5f) * 7f;                   // 左右摇摆 ±7°
+        }
 
         // 冲刺拉长
         if (isDashing)
@@ -566,6 +635,8 @@ public class PlayerController : MonoBehaviour
         }
 
         transform.localScale = Vector3.Lerp(transform.localScale, targetScale, 10f * Time.fixedDeltaTime);
+        // 走路摇摆（停下时平滑回正）；枪用世界朝向，不受影响
+        transform.localRotation = Quaternion.Lerp(transform.localRotation, Quaternion.Euler(0f, 0f, walkTilt), 12f * Time.fixedDeltaTime);
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -673,13 +744,13 @@ public class PlayerController : MonoBehaviour
         {
             // 旧版兼容
             if (scoreResultText != null)
-                scoreResultText.text = "分数: " + score;
+                scoreResultText.text = "Score: " + score;
             if (highScoreText != null)
-                highScoreText.text = "最高分: " + highScore;
+                highScoreText.text = "Best: " + highScore;
             if (goldResultText != null)
-                goldResultText.text = "金币: +" + totalGold + " (波次+" + waveGold + ")";
+                goldResultText.text = "Gold: +" + totalGold + " (wave +" + waveGold + ")";
             if (fragmentResultText != null)
-                fragmentResultText.text = "碎片: +" + totalFragment;
+                fragmentResultText.text = "Shards: +" + totalFragment;
             if (gameOverPanel != null)
                 gameOverPanel.SetActive(true);
         }
@@ -688,11 +759,11 @@ public class PlayerController : MonoBehaviour
     }
     void UpdateHPText()
     {
-        hpText.text = "血量: " + currentHealth;
+        hpText.text = "HP: " + currentHealth;
     }
     void UpdateScoreText()
     {
-        scoreText.text = "分数: " + score;
+        scoreText.text = "Score: " + score;
     }
     void UpdateAmmoText()
     {
@@ -702,7 +773,7 @@ public class PlayerController : MonoBehaviour
         if (isSpecialMode)
         {
             int ammo = specialAmmo.ContainsKey(specialWeaponIndex) ? specialAmmo[specialWeaponIndex] : 0;
-            ammoText.text = weapon.weaponName + "  " + ammo + "发";
+            ammoText.text = weapon.weaponName + "  " + ammo;
         }
         else if (weapon.ammoCapacity == 0)
         {
@@ -730,7 +801,7 @@ public class PlayerController : MonoBehaviour
 
         if (comboCount >= 3)
         {
-            comboText.text = comboCount + " 连杀!";
+            comboText.text = comboCount + " COMBO!";
         }
     }
     public void AddScore(int amount)
@@ -811,13 +882,14 @@ public class PlayerController : MonoBehaviour
         WeaponData weapon = CurrentWeapon;
         if (weapon == null) { Debug.LogWarning("Barrel: CurrentWeapon is null"); return; }
 
-        Sprite spr = weapon.weaponType switch
+        // 优先用武器自带的持握图；没有再按类型回退
+        Sprite spr = weapon.barrelSprite != null ? weapon.barrelSprite : weapon.weaponType switch
         {
             WeaponType.Shotgun => barrelSpriteShotgun,
             WeaponType.SMG => barrelSpriteSmg,
             WeaponType.Rifle => barrelSpriteRifle,
             WeaponType.Melee => barrelSpriteKnife,
-            _ => null   // Pistol / Special → 隐藏
+            _ => barrelSpriteSmg   // Pistol / 无图特殊枪 → 占位用 SMG（武器层常驻可见）
         };
 
         // 精灵由 SpriteAnim 攻击帧控制显隐，这里只设图
@@ -931,7 +1003,7 @@ public class PlayerController : MonoBehaviour
     void UpdateGrenadeText()
     {
         if (grenadeText != null)
-            grenadeText.text = "手雷: " + grenadeCount;
+            grenadeText.text = "Grenade: " + grenadeCount;
     }
 
     public void AddGrenade(int amount)
@@ -956,12 +1028,12 @@ public class PlayerController : MonoBehaviour
 
     void UpdateFragmentText()
     {
-        if (fragmentText != null) fragmentText.text = "碎片: " + fragment;
+        if (fragmentText != null) fragmentText.text = "Shards: " + fragment;
     }
 
     void UpdateGoldText()
     {
-        if (goldText != null) goldText.text = "金币: " + gold;
+        if (goldText != null) goldText.text = "Gold: " + gold;
     }
 
     // ── F键捡武器 ──

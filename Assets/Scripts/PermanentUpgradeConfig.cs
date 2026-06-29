@@ -17,11 +17,11 @@ public static class PermanentUpgradeConfig
 
     public static readonly PermDef[] All = new PermDef[]
     {
-        new PermDef { name = "生命强化", permType = PermType.Health,     costs = new[]{ 50, 100, 200, 400, 800 },     bonusPerLevel = 1,     maxLevel = 15, unit = "",  desc = "最大血量 +{0}" },
-        new PermDef { name = "移速强化", permType = PermType.MoveSpeed,  costs = new[]{ 50, 100, 200, 400, 800 },     bonusPerLevel = 0.05f, maxLevel = 15, unit = "%", desc = "移动速度 +{0:P0}" },
-        new PermDef { name = "伤害强化", permType = PermType.Damage,     costs = new[]{ 80, 160, 320, 640, 1280 },   bonusPerLevel = 0.1f,  maxLevel = 15, unit = "%", desc = "伤害 +{0:P0}" },
-        new PermDef { name = "弹药强化", permType = PermType.Ammo,       costs = new[]{ 60, 120, 240, 480, 960 },    bonusPerLevel = 0.15f, maxLevel = 15, unit = "%", desc = "最大弹药 +{0:P0}" },
-        new PermDef { name = "磁铁强化", permType = PermType.Magnet,     costs = new[]{ 40, 80,  160, 320, 640 },    bonusPerLevel = 0.15f, maxLevel = 15, unit = "%", desc = "拾取范围 +{0:P0}" },
+        new PermDef { name = "Health", permType = PermType.Health,     costs = new[]{ 50, 100, 200, 400, 800 },     bonusPerLevel = 1,     maxLevel = 15, unit = "",  desc = "Max HP +{0}" },
+        new PermDef { name = "Move Speed", permType = PermType.MoveSpeed,  costs = new[]{ 50, 100, 200, 400, 800 },     bonusPerLevel = 0.05f, maxLevel = 15, unit = "%", desc = "Move Speed +{0:P0}" },
+        new PermDef { name = "Damage", permType = PermType.Damage,     costs = new[]{ 80, 160, 320, 640, 1280 },   bonusPerLevel = 0.1f,  maxLevel = 15, unit = "%", desc = "Damage +{0:P0}" },
+        new PermDef { name = "Ammo", permType = PermType.Ammo,       costs = new[]{ 60, 120, 240, 480, 960 },    bonusPerLevel = 0.15f, maxLevel = 15, unit = "%", desc = "Max Ammo +{0:P0}" },
+        new PermDef { name = "Magnet", permType = PermType.Magnet,     costs = new[]{ 40, 80,  160, 320, 640 },    bonusPerLevel = 0.15f, maxLevel = 15, unit = "%", desc = "Pickup Range +{0:P0}" },
     };
 
     public class PermDef

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6e2929604ddb5345a97a5e7d6ff9e9b, type: 3}
   m_Name: FireRate
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\u6025\u901F\u5C04\u51FB"
-  description: "\u5C04\u901F x1.15"
+  upgradeName: "Rapid Fire"
+  description: "Fire Rate x1.15"
   upgradeType: 0
   multiplier: 1.15
   intBonus: 0

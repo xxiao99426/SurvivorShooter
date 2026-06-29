@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 /// <summary>
 /// 死亡结算面板 — 显示分数/金币/碎片 + 看广告翻倍。
@@ -8,12 +9,12 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class SettlementPanel : MonoBehaviour
 {
-    [SerializeField] private Text titleText;       // "倒下了…"
-    [SerializeField] private Text scoreText;       // 本次分数
-    [SerializeField] private Text highScoreText;   // 最高分
-    [SerializeField] private Text waveText;        // 存活波次
-    [SerializeField] private Text goldText;        // 金币
-    [SerializeField] private Text fragmentText;    // 碎片
+    [SerializeField] private TMP_Text titleText;       // "倒下了…"
+    [SerializeField] private TMP_Text scoreText;       // 本次分数
+    [SerializeField] private TMP_Text highScoreText;   // 最高分
+    [SerializeField] private TMP_Text waveText;        // 存活波次
+    [SerializeField] private TMP_Text goldText;        // 金币
+    [SerializeField] private TMP_Text fragmentText;    // 碎片
     [SerializeField] private Button restartButton;
     [SerializeField] private Button homeButton;
     [SerializeField] private Button doubleButton;  // "看广告翻倍"
@@ -58,31 +59,31 @@ public class SettlementPanel : MonoBehaviour
     void RefreshDisplay()
     {
         if (titleText != null)
-            titleText.text = displayWave < 5  ? "刚出门就被揍了…"
-                           : displayWave < 15 ? "还行，但不够。"
-                           : displayWave < 30 ? "街区记得你的名字。"
-                           :                    "她耸了耸肩，无所谓。";
+            titleText.text = displayWave < 5  ? "Beaten at the door..."
+                           : displayWave < 15 ? "Not bad. Not enough."
+                           : displayWave < 30 ? "The block knows your name."
+                           :                    "She just shrugged.";
 
         if (scoreText != null)
-            scoreText.text = "分数  " + displayScore;
+            scoreText.text = "Score  " + displayScore;
 
         if (highScoreText != null)
             highScoreText.text = displayScore >= displayHighScore
-                ? "<color=#FFD700>★ 新纪录！" + displayHighScore + "</color>"
-                : "最高  " + displayHighScore;
+                ? "<color=#FFD700>NEW BEST! " + displayHighScore + "</color>"
+                : "Best  " + displayHighScore;
 
         if (waveText != null)
-            waveText.text = "存活  " + displayWave + " 波";
+            waveText.text = "Survived  " + displayWave + " waves";
 
         if (goldText != null)
             goldText.text = alreadyDoubled
-                ? "<color=#FFD700>金币  +" + displayGold + "  ×2!</color>"
-                : "金币  +" + displayGold;
+                ? "<color=#FFD700>Gold  +" + displayGold + "  x2!</color>"
+                : "Gold  +" + displayGold;
 
         if (fragmentText != null)
             fragmentText.text = alreadyDoubled
-                ? "<color=#00D4FF>碎片  +" + displayFragment + "  ×2!</color>"
-                : "碎片  +" + displayFragment;
+                ? "<color=#00D4FF>Shards  +" + displayFragment + "  x2!</color>"
+                : "Shards  +" + displayFragment;
     }
 
     void OnDoubleClicked()

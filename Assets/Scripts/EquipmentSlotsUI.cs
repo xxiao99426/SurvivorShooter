@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 /// <summary>装备槽+道具商店。3槽+3道具卡片。</summary>
 public class EquipmentSlotsUI : MonoBehaviour
@@ -11,7 +12,7 @@ public class EquipmentSlotsUI : MonoBehaviour
     [SerializeField] private float cardWidth = 96;
 
     [Header("碎片+槽位")]
-    [SerializeField] private Text fragmentText;
+    [SerializeField] private TMP_Text fragmentText;
     [SerializeField] private Sprite[] itemSprites;   // 手雷/弹药/急救
     [SerializeField] private Image[] slotFrames;  // 3
     [SerializeField] private Image[] slotIcons;   // 3
@@ -19,8 +20,8 @@ public class EquipmentSlotsUI : MonoBehaviour
 
     [Header("道具卡片")]
     [SerializeField] private Image[] itemIcons;       // 3
-    [SerializeField] private Text[] itemPrices;       // 3
-    [SerializeField] private Text[] itemCounts;       // 3
+    [SerializeField] private TMP_Text[] itemPrices;       // 3
+    [SerializeField] private TMP_Text[] itemCounts;       // 3
     [SerializeField] private Button[] itemBuyBtns;    // 3
     [SerializeField] private Button[] itemAdBtns;     // 3
 
@@ -79,7 +80,7 @@ public class EquipmentSlotsUI : MonoBehaviour
         EquipmentManager em = EquipmentManager.Instance;
         if (em == null) return;
 
-        fragmentText.text = "碎片: " + em.Fragment;
+        fragmentText.text = "Shards: " + em.Fragment;
 
         var sprites = itemSprites;
 
@@ -113,7 +114,7 @@ public class EquipmentSlotsUI : MonoBehaviour
         {
             var d = em.GetItemData(types[i]);
             if (itemIcons[i] != null) itemIcons[i].sprite = sprites[i];
-            if (itemPrices[i] != null) itemPrices[i].text = d.price + "碎片";
+            if (itemPrices[i] != null) itemPrices[i].text = d.price + " Shards";
             if (itemBuyBtns[i] != null)
             {
                 bool owned = (types[i] == ItemType.Grenade && em.HasGrenade);
@@ -122,7 +123,7 @@ public class EquipmentSlotsUI : MonoBehaviour
             if (itemCounts[i] != null)
             {
                 if (types[i] == ItemType.Grenade)
-                    itemCounts[i].text = em.HasGrenade ? "已有" : "";
+                    itemCounts[i].text = em.HasGrenade ? "Owned" : "";
                 else if (types[i] == ItemType.AmmoBox)
                     itemCounts[i].text = "×" + em.AmmoBoxCount;
                 else

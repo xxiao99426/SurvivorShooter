@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using TMPro;
 
 public class UpgradePanelManager : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private Button[] buttons;           // 3 个按钮
-    [SerializeField] private Text[] buttonTexts;          // 3 个文字
+    [SerializeField] private TMP_Text[] buttonTexts;          // 3 个文字
     [Header("依次拖入 3 个卡牌图标（Image 放按钮里）")]
     [SerializeField] private Image[] cardIcons;           // 3 个图标（可选）
 

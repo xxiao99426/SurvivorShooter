@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6e2929604ddb5345a97a5e7d6ff9e9b, type: 3}
   m_Name: MaxHealth
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\u6D3B\u529B"
-  description: "\u6700\u5927\u8840\u91CF +2"
+  upgradeName: "Vitality"
+  description: "Max HP +2"
   upgradeType: 5
   multiplier: 1
   intBonus: 2

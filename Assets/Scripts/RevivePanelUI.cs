@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 /// <summary>
 /// 复活弹窗 UI——"免费复活"按钮 + "放弃"按钮。
@@ -8,9 +9,9 @@ using UnityEngine.UI;
 public class RevivePanelUI : MonoBehaviour
 {
     [Header("文字")]
-    [SerializeField] private Text titleText;          // "观看广告复活？"
-    [SerializeField] private Text remainingText;      // "剩余 3/3 次"
-    [SerializeField] private Text reviveButtonLabel;  // 按钮上的"免费复活"标签
+    [SerializeField] private TMP_Text titleText;          // "Watch ad to revive?"
+    [SerializeField] private TMP_Text remainingText;      // "剩余 3/3 次"
+    [SerializeField] private TMP_Text reviveButtonLabel;  // 按钮上的"免费复活"标签
 
     [Header("按钮")]
     [SerializeField] private Button reviveButton;     // 看广告
@@ -30,11 +31,11 @@ public class RevivePanelUI : MonoBehaviour
 
         // 文字
         if (titleText != null)
-            titleText.text = "观看广告复活？";
+            titleText.text = "Watch ad to revive?";
         if (remainingText != null)
-            remainingText.text = "剩余 " + remainingRevives + "/3 次";
+            remainingText.text = remainingRevives + "/3 left";
         if (reviveButtonLabel != null)
-            reviveButtonLabel.text = "📺 免费复活";
+            reviveButtonLabel.text = "Free Revive";
 
         // 绑定按钮（每次 Show 都重置状态）
         if (reviveButton != null)

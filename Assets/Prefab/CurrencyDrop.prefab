@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 29e3961e63c40f445b411ab906c6584c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f670bc9d5943b425587535701f47d87e, type: 3}
   m_Color: {r: 1, g: 0.8431373, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -146,3 +146,5 @@ MonoBehaviour:
   lifeTime: 10
   magnetRange: 3
   magnetSpeed: 40
+  goldSprite: {fileID: 21300000, guid: f670bc9d5943b425587535701f47d87e, type: 3}
+  fragmentSprite: {fileID: 21300000, guid: 9e352bd839ca541478ae45f2c4769aa7, type: 3}

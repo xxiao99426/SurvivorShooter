@@ -32,6 +32,9 @@ public class EnemyChaser : MonoBehaviour
 
     // ── 内部状态 ——————————————————
     private int currentHealth;
+    private SpriteRenderer spriteRenderer;        // 缓存（受击白闪）
+    private float hitFlashTimer;
+    private Color hitFlashBaseColor = Color.white;
     private Rigidbody2D rb;
     private Transform player;
     public EnemyPool pool;
@@ -59,6 +62,7 @@ public class EnemyChaser : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         player = GameObject.FindWithTag("Player").transform;
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void OnEnable()
@@ -73,7 +77,7 @@ public class EnemyChaser : MonoBehaviour
             speedMultiplier = 1f;
             scoreMultiplier = 1f;
             currentHealth = data.maxHealth;
-            transform.localScale = Vector3.one * 0.33f;  // Boss 1/3
+            transform.localScale = Vector3.one * 1.5f;   // Boss 最大（新美术同画布465px，约1.5×玩家；可调）
             if (sr != null) sr.color = data.tintColor;
         }
         else if (isElite)
@@ -115,6 +119,14 @@ public class EnemyChaser : MonoBehaviour
     void FixedUpdate()
     {
         if (data == null) return;
+
+        // 受击白闪消退
+        if (hitFlashTimer > 0f)
+        {
+            hitFlashTimer -= Time.fixedDeltaTime;
+            if (hitFlashTimer <= 0f && spriteRenderer != null)
+                spriteRenderer.color = hitFlashBaseColor;
+        }
 
         float distance = Vector2.Distance(player.position, transform.position);
 
@@ -234,7 +246,7 @@ public class EnemyChaser : MonoBehaviour
                 bossPhase2 = true;
                 SpriteRenderer sr = GetComponent<SpriteRenderer>();
                 if (sr != null) sr.color = Color.red;
-                transform.localScale = Vector3.one * 1.67f;  // 二阶段变大
+                transform.localScale = Vector3.one * 2.2f;   // 二阶段更大（随1.5×基准上调；可调）
             }
         }
         // ── 其他类型：保持原逻辑 ──
@@ -457,6 +469,14 @@ public class EnemyChaser : MonoBehaviour
         if (data == null) return;
 
         currentHealth -= amount;
+
+        // 受击白闪
+        if (spriteRenderer != null)
+        {
+            if (hitFlashTimer <= 0f) hitFlashBaseColor = spriteRenderer.color;
+            spriteRenderer.color = Color.white;
+            hitFlashTimer = 0.08f;
+        }
 
         if (damagePopUpPrefab != null)
         {

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 /// <summary>军械库——解锁/试用特殊枪。3把枪+碎片余额。</summary>
 public class ArsenalPanel : MonoBehaviour
@@ -10,16 +11,16 @@ public class ArsenalPanel : MonoBehaviour
     public float iconSize = 48;
 
     [Header("UI引用")]
-    [SerializeField] private Text fragmentText;
+    [SerializeField] private TMP_Text fragmentText;
     [SerializeField] private Sprite[] weaponSprites; // 穿透/追踪/爆炸
     [SerializeField] private Image[] weaponIcons;   // 3个
-    [SerializeField] private Text[] weaponNames;    // 3个
-    [SerializeField] private Text[] weaponPrices;   // 3个
+    [SerializeField] private TMP_Text[] weaponNames;    // 3个
+    [SerializeField] private TMP_Text[] weaponPrices;   // 3个
     [SerializeField] private Button[] weaponRows;   // 3个——点整行弹出购买/试用
     [SerializeField] private GameObject buyTrialPopup;
     [SerializeField] private Button popupBuyBtn;
     [SerializeField] private Button popupTrialBtn;
-    [SerializeField] private Text popupTitle;
+    [SerializeField] private TMP_Text popupTitle;
 
     [Header("武器配置（在检视面板调）")]
     [SerializeField] private int[] prices = { 200, 300, 400 };
@@ -82,7 +83,7 @@ public class ArsenalPanel : MonoBehaviour
         if (em == null) return;
 
         int maxWave = PlayerPrefs.GetInt("MaxWave", 0);
-        fragmentText.text = "碎片: " + em.Fragment;
+        fragmentText.text = "Shards: " + em.Fragment;
 
         var sprites = weaponSprites;
 
@@ -95,11 +96,11 @@ public class ArsenalPanel : MonoBehaviour
             if (weaponPrices[i] != null)
             {
                 if (owned)
-                    weaponPrices[i].text = "已解锁";
+                    weaponPrices[i].text = "Owned";
                 else if (maxWave >= waves[i])
-                    weaponPrices[i].text = prices[i] + "碎片";
+                    weaponPrices[i].text = prices[i] + " Shards";
                 else
-                    weaponPrices[i].text = waves[i] + "波后开放";
+                    weaponPrices[i].text = "Unlock @W" + waves[i];
             }
         }
     }
@@ -111,7 +112,7 @@ public class ArsenalPanel : MonoBehaviour
         if (maxWave < waves[i]) return;
 
         selectedWeapon = i;
-        popupTitle.text = names[i] + " — " + prices[i] + "碎片";
+        popupTitle.text = names[i] + " - " + prices[i] + " Shards";
         popupBuyBtn.interactable = EquipmentManager.Instance.Fragment >= prices[i];
         buyTrialPopup.SetActive(true);
     }

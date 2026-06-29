@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6e2929604ddb5345a97a5e7d6ff9e9b, type: 3}
   m_Name: MoveSpeed
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\u75BE\u8DD1"
-  description: "\u79FB\u901F x1.1"
+  upgradeName: "Sprint"
+  description: "Move Speed x1.1"
   upgradeType: 4
   multiplier: 1.1
   intBonus: 0

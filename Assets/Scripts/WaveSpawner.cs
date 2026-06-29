@@ -217,9 +217,9 @@ public class WaveSpawner : MonoBehaviour
 
         if (waveText != null)
         {
-            if (isBoss)       waveText.text = "⚠ BOSS 战！击败领主前进！";
-            else if (isRush)  waveText.text = "⚡ 第 " + currentWave + " 波！RUSH！";
-            else              waveText.text = "第 " + currentWave + " 波";
+            if (isBoss)       waveText.text = "BOSS FIGHT!";
+            else if (isRush)  waveText.text = "WAVE " + currentWave + " - RUSH!";
+            else              waveText.text = "WAVE " + currentWave;
             waveTextTimer = 2.5f;
         }
     }

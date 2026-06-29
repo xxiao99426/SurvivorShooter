@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51b6bf7a5e6a49ee8b306b1d57dc1dca, type: 3}
   m_Name: Chaser
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  enemyName: "\u8FFD\u9010\u8005"
+  enemyName: "Chaser"
   enemyType: 0
   maxHealth: 3
   speed: 6

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6e33197d44dd24b9f6ec6ccb74b92c, type: 3}
   m_Name: PiercingRifle
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: "\u8981\u4F60\u547D3000"
+  weaponName: Reaper 3000
   weaponType: 5
   damage: 8
   bulletSpeed: 50
@@ -29,3 +29,7 @@ MonoBehaviour:
   homingStrength: 4
   pierceCount: 4
   explosionRadius: 3
+  recoilKick: 0.15
+  recoilAngle: 6
+  swayDamping: 10
+  barrelSprite: {fileID: 21300000, guid: 6b37998dfce06409398dc734642272b6, type: 3}

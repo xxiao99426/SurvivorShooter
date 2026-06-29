@@ -30,7 +30,7 @@ public static class GameSettings
     // ── 应用设置 ──
     static void ApplyBGM()
     {
-        var bgms = Object.FindObjectsByType<AudioSource>();
+        var bgms = Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
         foreach (var src in bgms)
         {
             if (src.loop && src.clip != null && src.clip.name.StartsWith("BGM"))

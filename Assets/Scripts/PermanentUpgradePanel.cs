@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using TMPro;
 
 /// <summary>
 /// 永久强化面板 UI — 挂在家里的 UpgradePanel 物体上。
@@ -8,18 +9,18 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class PermanentUpgradePanel : MonoBehaviour
 {
-    [SerializeField] private Text contentText;
-    [SerializeField] private Text goldText;
+    [SerializeField] private TMP_Text contentText;
+    [SerializeField] private TMP_Text goldText;
     [Header("依次拖入 5 个图标（生命/移速/伤害/弹药/磁铁）")]
     [SerializeField] private Image[] iconSlots;        // 5 个 Image，对应 5 个强化项
 
     [Header("模板（改文字/格式，保留 {LV0}~{LV4} {NEXT_LV0}~{NEXT_LV4} {COST0}~{COST4}）")]
     [SerializeField] [Multiline(8)] private string templateString =
-        "生命强化 最大血量+1  Lv.{LV0}→{NEXT_LV0}  {COST0}金币\n\n" +
-        "移速强化 移动速度+5%  Lv.{LV1}→{NEXT_LV1}  {COST1}金币\n\n" +
-        "伤害强化 伤害+10%  Lv.{LV2}→{NEXT_LV2}  {COST2}金币\n\n" +
-        "弹药强化 最大弹药+15%  Lv.{LV3}→{NEXT_LV3}  {COST3}金币\n\n" +
-        "磁铁强化 拾取范围+15%  Lv.{LV4}→{NEXT_LV4}  {COST4}金币";
+        "Health  Max HP +1  Lv.{LV0}->{NEXT_LV0}  {COST0} Gold\n\n" +
+        "Move Speed  +5%  Lv.{LV1}->{NEXT_LV1}  {COST1} Gold\n\n" +
+        "Damage  +10%  Lv.{LV2}->{NEXT_LV2}  {COST2} Gold\n\n" +
+        "Ammo  Max Ammo +15%  Lv.{LV3}->{NEXT_LV3}  {COST3} Gold\n\n" +
+        "Magnet  Pickup +15%  Lv.{LV4}->{NEXT_LV4}  {COST4} Gold";
 
     void OnEnable()
     {
@@ -67,7 +68,7 @@ public class PermanentUpgradePanel : MonoBehaviour
     {
         int gold = PlayerPrefs.GetInt("Gold", 0);
         if (goldText != null)
-            goldText.text = "金币  " + gold;
+            goldText.text = "Gold  " + gold;
 
         // 同步刷新 HomeManager 的金币显示
         HomeManager hm = FindAnyObjectByType<HomeManager>();

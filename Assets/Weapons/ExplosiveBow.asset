@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6e33197d44dd24b9f6ec6ccb74b92c, type: 3}
   m_Name: ExplosiveBow
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: "\u7206\u70B8\u5F29"
+  weaponName: Explosive Bow
   weaponType: 5
   damage: 25
   bulletSpeed: 35
@@ -29,3 +29,7 @@ MonoBehaviour:
   homingStrength: 4
   pierceCount: 0
   explosionRadius: 3
+  recoilKick: 0.15
+  recoilAngle: 6
+  swayDamping: 10
+  barrelSprite: {fileID: 21300000, guid: 9b62451e9469c463abd06f3cb158eca2, type: 3}

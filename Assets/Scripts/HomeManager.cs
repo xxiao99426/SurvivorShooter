@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class HomeManager : MonoBehaviour
 {
@@ -23,7 +24,7 @@ public class HomeManager : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         if (goldText != null)
-            goldText.text = "金币: " + PlayerPrefs.GetInt("Gold", 0);
+            goldText.text = "Gold: " + PlayerPrefs.GetInt("Gold", 0);
 
         if (arsenalPanel != null) arsenalPanel.SetActive(false);
         if (upgradePanel != null) upgradePanel.SetActive(false);
@@ -67,7 +68,23 @@ public class HomeManager : MonoBehaviour
                 hintText.text = "";
         }
 
-        // F键
+        // 触控/鼠标:点击站点直接交互(手游主交互方式)
+        bool tapped = false; Vector2 tapPos = Vector2.zero;
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+        { tapped = true; tapPos = Touchscreen.current.primaryTouch.position.ReadValue(); }
+        else if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        { tapped = true; tapPos = Mouse.current.position.ReadValue(); }
+        bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+        if (tapped && openPanel == null && !overUI && Camera.main != null)
+        {
+            Vector2 world = Camera.main.ScreenToWorldPoint(tapPos);
+            Collider2D hit = Physics2D.OverlapPoint(world);
+            if (hit != null)
+                foreach (var obj in interactables)
+                    if (obj != null && hit.gameObject == obj) { Interact(obj); break; }
+        }
+
+        // F键(键盘回退:走近后按 F)
         if (kb != null && kb.fKey.wasPressedThisFrame)
         {
             if (openPanel != null)
@@ -103,7 +120,7 @@ public class HomeManager : MonoBehaviour
         openPanel = panel;
     }
 
-    void CloseAllPanels()
+    public void CloseAllPanels()
     {
         if (arsenalPanel != null) arsenalPanel.SetActive(false);
         if (upgradePanel != null) upgradePanel.SetActive(false);
@@ -116,6 +133,6 @@ public class HomeManager : MonoBehaviour
     public void RefreshGold()
     {
         if (goldText != null)
-            goldText.text = "金币: " + PlayerPrefs.GetInt("Gold", 0);
+            goldText.text = "Gold: " + PlayerPrefs.GetInt("Gold", 0);
     }
 }

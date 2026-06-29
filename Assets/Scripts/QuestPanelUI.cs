@@ -1,14 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 /// <summary>
 /// 任务面板 — 每日任务进度 + 领奖 + 每日碎片领取。
 /// </summary>
 public class QuestPanelUI : MonoBehaviour
 {
-    [SerializeField] private Text contentText;
-    [SerializeField] private Text goldText;
-    [SerializeField] private Text fragmentText;
+    [SerializeField] private TMP_Text contentText;
+    [SerializeField] private TMP_Text goldText;
+    [SerializeField] private TMP_Text fragmentText;
     [SerializeField] private Button[] claimBtns = new Button[3];   // 领任务奖励
     [SerializeField] private Button[] adFragBtns = new Button[3];   // 领碎片
 

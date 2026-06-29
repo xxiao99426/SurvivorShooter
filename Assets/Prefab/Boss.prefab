@@ -160,7 +160,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.43, y: 4.68}
+    oldSize: {x: 2.8, y: 4.65}
     newSize: {x: 3.43, y: 4.68}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -207,13 +207,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnim
   idleFrames:
-  - {fileID: 21300000, guid: ef4ced6d15ed7fb4bad8c032c2b3912e, type: 3}
-  - {fileID: 21300000, guid: 8d6a355c2503d66498a99b9b16d3b2d9, type: 3}
+  - {fileID: 21300000, guid: c958279a1f6ad4947ad727b16fd85d90, type: 3}
   walkFrames:
-  - {fileID: 21300000, guid: ef4ced6d15ed7fb4bad8c032c2b3912e, type: 3}
-  - {fileID: 21300000, guid: 8d6a355c2503d66498a99b9b16d3b2d9, type: 3}
+  - {fileID: 21300000, guid: 478b6bc79b123438d8c15022f0450f9b, type: 3}
+  - {fileID: 21300000, guid: 6fd7756d5bfd8414194a4c149ae33a78, type: 3}
+  - {fileID: 21300000, guid: 9cdd67643a58149cd9029f76c86b7f00, type: 3}
+  - {fileID: 21300000, guid: 77f9c246ec436465b8ee1cefa5a9d9d0, type: 3}
   attackFrames:
-  - {fileID: 21300000, guid: 97ac5493beb00d94ca65062364eb4404, type: 3}
+  - {fileID: 21300000, guid: 57f9a1d88fe584a4996ddb43f444e047, type: 3}
   deathFrame:
   - {fileID: 21300000, guid: 2be088e5f0d6b884888b78084a57851b, type: 3}
   walkFPS: 6

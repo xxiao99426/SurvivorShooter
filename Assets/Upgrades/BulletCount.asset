@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6e2929604ddb5345a97a5e7d6ff9e9b, type: 3}
   m_Name: BulletCount
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: "\u6563\u5C04"
-  description: "\u5F39\u4E38\u6570 +1"
+  upgradeName: "Spread Shot"
+  description: "Bullets +1"
   upgradeType: 2
   multiplier: 1
   intBonus: 1

@@ -57,6 +57,10 @@ public class EnemyAnim : MonoBehaviour
         // 死了——立刻回池，死亡帧来不及播（以后加）
         if (enemy != null && enemy.IsDead) return;
 
+        // 侧身朝向：面朝移动方向（美术朝右，向左移动则翻转）
+        if (rb != null && sr != null && Mathf.Abs(rb.linearVelocity.x) > 0.1f)
+            sr.flipX = rb.linearVelocity.x < 0f;
+
         // 攻击动画播放中
         if (attacking)
         {
