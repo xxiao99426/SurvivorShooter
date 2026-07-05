@@ -172,13 +172,13 @@ public class EnemyChaser : MonoBehaviour
                 {
                     GetComponent<EnemyAnim>()?.TriggerAttack();
                     // 红圈预警放在玩家脚下
-                    SpawnWarning(player.position, 2f);
+                    SpawnWarning(player.position, 0.2f);
                     // 精英：额外红圈
                     if (isElite)
                     {
-                        SpawnWarning(player.position + (Vector3)Random.insideUnitCircle * 3f, 1.5f);
+                        SpawnWarning(player.position + (Vector3)Random.insideUnitCircle * 3f, 0.15f);
                         Vector2 throwTarget = (Vector2)player.position + Random.insideUnitCircle * 5f;
-                        SpawnWarning(throwTarget, 2f);
+                        SpawnWarning(throwTarget, 0.2f);
                     }
                     // 朝玩家方向猛冲
                     Vector2 chargeDir = (player.position - transform.position).normalized;
@@ -296,7 +296,7 @@ public class EnemyChaser : MonoBehaviour
                 ShootBullet(1, 0f);   // 单发直线
                 break;
             case EnemyAttackType.Circle:
-                SpawnWarning(player.position, 2f);   // 红圈追玩家
+                SpawnWarning(player.position, 0.2f);   // 红圈追玩家
                 break;
             // Boss 攻击由 FixedUpdate 专属分支驱动，不经过此处
             default:   // Contact — 纯碰撞，不主动攻击
@@ -360,10 +360,10 @@ public class EnemyChaser : MonoBehaviour
         // Tank精英：双圈 + 扔东西
         if (data.enemyType == EnemyType.Tank)
         {
-            SpawnWarning(player.position + (Vector3)Random.insideUnitCircle * 3f, 1.5f);  // 第二圈
+            SpawnWarning(player.position + (Vector3)Random.insideUnitCircle * 3f, 0.15f);  // 第二圈
             // 远处扔东西
             Vector2 throwTarget = (Vector2)player.position + Random.insideUnitCircle * 5f;
-            SpawnWarning(throwTarget, 2f);
+            SpawnWarning(throwTarget, 0.2f);
         }
         // Chaser精英：三连射
         else
