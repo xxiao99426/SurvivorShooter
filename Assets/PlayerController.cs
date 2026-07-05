@@ -171,7 +171,8 @@ public class PlayerController : MonoBehaviour
         primaryIndices = new List<int>();
         for (int i = 0; i < allWeapons.Length; i++)
         {
-            if (allWeapons[i].weaponType != WeaponType.Melee)
+            if (allWeapons[i].weaponType != WeaponType.Melee
+                && allWeapons[i].weaponType != WeaponType.None)
                 primaryIndices.Add(i);
         }
         // 有效特殊武器下标（读档不覆盖）

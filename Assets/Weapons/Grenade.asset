@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Grenade
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: "Grenade"
-  weaponType: 0
+  weaponType: 6
   damage: 50
   bulletSpeed: 35
   bulletCount: 1

@@ -3,12 +3,12 @@ using TMPro;
 
 /// <summary>
 /// 站点交互提示：在站点上方浮一个霓虹名字标签。
-/// 挂在站点（军械库/强化台/任务板/装备站/门）上。
+/// 检视面板调参数即时生效，动态创建的标签不保存到场景。
 /// </summary>
-[ExecuteAlways]
 public class StationHint : MonoBehaviour
 {
     [SerializeField] private string label = "";
+    [SerializeField] private float offsetX = 0f;       // 水平偏移，负=左移
     [SerializeField] private float height = 1.8f;
     [SerializeField] private float fontSize = 4f;
     [SerializeField] private float bobAmount = 0.18f;
@@ -20,20 +20,22 @@ public class StationHint : MonoBehaviour
 
     void OnEnable()
     {
-        // 找或创建 HintLabel
-        Transform t = transform.Find("HintLabel");
-        if (t == null)
+        // 删除可能被意外序列化的旧标签（只删有问题的）
+        for (int i = transform.childCount - 1; i >= 0; i--)
         {
-            var go = new GameObject("HintLabel");
-            go.transform.SetParent(transform, false);
-            go.AddComponent<TextMeshPro>();
-            t = go.transform;
+            var child = transform.GetChild(i);
+            if (child.name == "HintLabel")
+                DestroyImmediate(child.gameObject);
         }
-        labelRoot = t;
-        basePos = new Vector3(0f, height, 0f);
 
-        // 每次都把检视面板的值同步到 TextMeshPro（改检视面板也能即时生效）
-        var tmp = t.GetComponent<TextMeshPro>();
+        var go = new GameObject("HintLabel");
+        go.hideFlags = HideFlags.DontSave;
+        go.transform.SetParent(transform, false);
+        go.AddComponent<TextMeshPro>();
+        labelRoot = go.transform;
+        basePos = new Vector3(offsetX, height, 0f);
+
+        var tmp = go.GetComponent<TextMeshPro>();
         if (tmp != null)
         {
             tmp.text = label;
@@ -49,28 +51,14 @@ public class StationHint : MonoBehaviour
             tmp.rectTransform.sizeDelta = new Vector2(10f, 2.4f);
         }
 
-        var mr = t.GetComponent<MeshRenderer>();
+        var mr = go.GetComponent<MeshRenderer>();
         if (mr != null) { mr.sortingLayerID = 0; mr.sortingOrder = sortingOrder; }
-    }
-
-    void OnDisable()
-    {
-        // 场景切换时清理动态创建的文字
-        if (labelRoot != null && !Application.isPlaying)
-            DestroyImmediate(labelRoot.gameObject);
-    }
-
-    void OnDestroy()
-    {
-        if (labelRoot != null)
-            Destroy(labelRoot.gameObject);
     }
 
     void Update()
     {
         if (labelRoot == null) return;
 
-        // 抵消父物体的缩放，文字始终正常大小
         Vector3 ps = transform.lossyScale;
         labelRoot.localScale = new Vector3(1f / ps.x, 1f / ps.y, 1f / ps.z);
 
