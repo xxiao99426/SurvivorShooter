@@ -890,11 +890,12 @@ public class PlayerController : MonoBehaviour
             _ => barrelSpriteSmg   // Pistol / 无图特殊枪 → 占位用 SMG（武器层常驻可见）
         };
 
-        // 只设图 + 缩放；旋转由枪父物体控制，不手动干预
+        // 只设图，缩放和旋转从 WeaponData 读
         barrelSpriteRenderer.sprite = spr;
 
         float s = weapon.barrelScale > 0.001f ? weapon.barrelScale : 1f;
         barrelSpriteRenderer.transform.localScale = new Vector3(s, s, 1f);
+        barrelSpriteRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, weapon.barrelRotation);
     }
     WeaponData CurrentWeapon
     {
