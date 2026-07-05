@@ -12,14 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6e33197d44dd24b9f6ec6ccb74b92c, type: 3}
   m_Name: Knife
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: "Knife"
+  weaponName: Knife
   weaponType: 4
   damage: 20
+  bulletSpeed: 20
   bulletCount: 1
   fireRate: 1.5
   spreadAngle: 0
   magazineSize: 0
   maxAmmo: 0
+  ammoCapacity: 0
   fireRange: 1.5
+  bulletBehavior: 0
+  bounceCount: 0
+  bounceRange: 5
+  homingStrength: 4
+  pierceCount: 0
+  explosionRadius: 3
+  recoilKick: 0.15
+  recoilAngle: 6
+  swayDamping: 10
+  barrelSprite: {fileID: 0}
   barrelScale: 1.05
-  barrelRotation: 90
+  barrelRotation: 0

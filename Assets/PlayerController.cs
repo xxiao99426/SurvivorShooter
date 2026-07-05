@@ -890,13 +890,11 @@ public class PlayerController : MonoBehaviour
             _ => barrelSpriteSmg   // Pistol / 无图特殊枪 → 占位用 SMG（武器层常驻可见）
         };
 
-        // 精灵由 SpriteAnim 攻击帧控制显隐，这里只设图
+        // 只设图 + 缩放；旋转由枪父物体控制，不手动干预
         barrelSpriteRenderer.sprite = spr;
 
-        // 每把武器的枪管缩放/旋转独立可调（从 WeaponData 读，检视面板调）
         float s = weapon.barrelScale > 0.001f ? weapon.barrelScale : 1f;
         barrelSpriteRenderer.transform.localScale = new Vector3(s, s, 1f);
-        barrelSpriteRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, weapon.barrelRotation);
     }
     WeaponData CurrentWeapon
     {

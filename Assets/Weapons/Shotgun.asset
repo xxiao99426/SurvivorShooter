@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6e33197d44dd24b9f6ec6ccb74b92c, type: 3}
   m_Name: Shotgun
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: "Shotgun"
+  weaponName: Shotgun
   weaponType: 1
   damage: 5
   bulletSpeed: 25
@@ -29,5 +29,9 @@ MonoBehaviour:
   homingStrength: 4
   pierceCount: 0
   explosionRadius: 3
-  barrelScale: 1.05
-  barrelRotation: 90
+  recoilKick: 0.15
+  recoilAngle: 6
+  swayDamping: 10
+  barrelSprite: {fileID: 0}
+  barrelScale: 0.8
+  barrelRotation: 0

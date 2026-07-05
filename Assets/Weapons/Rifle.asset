@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6e33197d44dd24b9f6ec6ccb74b92c, type: 3}
   m_Name: Rifle
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: "Rifle"
+  weaponName: Rifle
   weaponType: 3
   damage: 15
   bulletSpeed: 37
@@ -29,5 +29,9 @@ MonoBehaviour:
   homingStrength: 4
   pierceCount: 0
   explosionRadius: 3
+  recoilKick: 0.15
+  recoilAngle: 6
+  swayDamping: 10
+  barrelSprite: {fileID: 0}
   barrelScale: 1.05
-  barrelRotation: 90
+  barrelRotation: 0
