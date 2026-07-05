@@ -123,6 +123,7 @@ public class EnemyAnim : MonoBehaviour
     void SwitchFrames(Sprite[] frames, float fps)
     {
         if (frames == null || frames.Length == 0) return;
+        if (frames == currentFrames) return;
         currentFrames = frames;
         frameIndex = 0;
         frameTimer = 0f;

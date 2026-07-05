@@ -167,12 +167,11 @@ public class PlayerController : MonoBehaviour
                 break;
             }
         }
-        // 收集所有主武器下标（不是手枪、不是近战）
+        // 收集所有主武器下标（不包括近战，手枪可切出来）
         primaryIndices = new List<int>();
         for (int i = 0; i < allWeapons.Length; i++)
         {
-            if (allWeapons[i].weaponType != WeaponType.Pistol
-                && allWeapons[i].weaponType != WeaponType.Melee)
+            if (allWeapons[i].weaponType != WeaponType.Melee)
                 primaryIndices.Add(i);
         }
         // 有效特殊武器下标（读档不覆盖）
@@ -348,24 +347,47 @@ public class PlayerController : MonoBehaviour
         }
         fireTimer -= Time.deltaTime;
 
-        // 1键（复用Previous动作）→ 主武器循环
-        if (controls.Player.Previous.WasPressedThisFrame())
-            CyclePrimary();
-        // 2键（复用Next动作）→ 手枪
-        if (controls.Player.Next.WasPressedThisFrame())
-            SwitchToType(WeaponType.Pistol);
-        // 3键 → 特殊武器
-        if (Keyboard.current != null && Keyboard.current.digit3Key.wasPressedThisFrame)
+        // ── 无触控层 → 直接读键盘鼠标（纯PC模式）──
+        if (mobile == null)
         {
-            if (validSpecialIndices.Count > 0)
+            // 1键（复用Previous动作）→ 主武器循环
+            if (controls.Player.Previous.WasPressedThisFrame()) CyclePrimary();
+            // 2键（复用Next动作）→ 手枪
+            if (controls.Player.Next.WasPressedThisFrame()) SwitchToType(WeaponType.Pistol);
+            // 3键 → 特殊武器
+            if (Keyboard.current != null && Keyboard.current.digit3Key.wasPressedThisFrame)
             {
-                if (!isSpecialMode)
-                    SwitchToSpecial(0);
-                else
-                    CycleSpecial(1);
+                if (validSpecialIndices.Count > 0)
+                {
+                    if (!isSpecialMode) SwitchToSpecial(0);
+                    else CycleSpecial(1);
+                }
             }
+            // 近战（右键）
+            if (Mouse.current.rightButton.wasPressedThisFrame && meleeTimer <= 0f)
+                MeleeAttack();
+            // 4键 → 手雷
+            if (Keyboard.current != null && Keyboard.current.digit4Key.wasPressedThisFrame)
+                ThrowGrenade();
+            // 5键 → 呼叫支援
+            if (Keyboard.current != null && Keyboard.current.digit5Key.wasPressedThisFrame)
+            {
+                AirStrikeManager air = FindAnyObjectByType<AirStrikeManager>();
+                if (air != null)
+                {
+                    WaveSpawner ws2 = FindAnyObjectByType<WaveSpawner>();
+                    air.TryCall(ws2 != null ? ws2.CurrentWave : 1);
+                }
+            }
+            // F键 → 捡武器
+            if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+                PickupNearbyWeapon();
+            // ESC → 暂停
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                TogglePause();
         }
-        // 鼠标滚轮 → 普通模式滚主武器，特殊模式滚特殊武器
+
+        // 鼠标滚轮（不受 mobile 影响，双模式都可用）
         Mouse m = Mouse.current;
         if (m != null)
         {
@@ -382,33 +404,8 @@ public class PlayerController : MonoBehaviour
             }
             lastScrollY = scrollY;
         }
-        // 近战（右键）
-        if (Mouse.current.rightButton.wasPressedThisFrame && meleeTimer <= 0f)
-        {
-            MeleeAttack();
-        }
-        // 4键 → 手雷
-        if (Keyboard.current != null && Keyboard.current.digit4Key.wasPressedThisFrame)
-            ThrowGrenade();
-        // 5键 → 呼叫支援
-        if (Keyboard.current != null && Keyboard.current.digit5Key.wasPressedThisFrame)
-        {
-            AirStrikeManager air = FindAnyObjectByType<AirStrikeManager>();
-            if (air != null)
-            {
-                WaveSpawner ws2 = FindAnyObjectByType<WaveSpawner>();
-                int wave = ws2 != null ? ws2.CurrentWave : 1;
-                air.TryCall(wave);
-            }
-        }
-        // F键 → 捡武器
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
-            PickupNearbyWeapon();
-        // ESC → 暂停
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-            TogglePause();
 
-        // ── 触控动作按钮(屏幕按钮 onClick → MobileControls.Trigger*)──
+        // ── 触控/编辑器模拟动作按钮 ──
         if (mobile != null)
         {
             if (mobile.ConsumeSwitch())                    CyclePrimary();

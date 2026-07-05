@@ -62,8 +62,6 @@ public class ArsenalPanel : MonoBehaviour
 
     void Start()
     {
-        var rt = GetComponent<RectTransform>();
-        rt.sizeDelta = new Vector2(panelSize.x, panelSize.y > 0 ? panelSize.y : rt.sizeDelta.y);
         ApplySizes();
 
         for (int i = 0; i < weaponRows.Length; i++)

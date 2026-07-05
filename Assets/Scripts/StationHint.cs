@@ -20,37 +20,50 @@ public class StationHint : MonoBehaviour
 
     void OnEnable()
     {
-        // 先找是否已经创建过（不管是 Start 创建还是上次 Enable 创建的）
-        Transform existing = transform.Find("HintLabel");
-        if (existing != null)
+        // 找或创建 HintLabel
+        Transform t = transform.Find("HintLabel");
+        if (t == null)
         {
-            labelRoot = existing;
-            basePos = new Vector3(0f, height, 0f);
-            return;
+            var go = new GameObject("HintLabel");
+            go.transform.SetParent(transform, false);
+            go.AddComponent<TextMeshPro>();
+            t = go.transform;
         }
-
-        var go = new GameObject("HintLabel");
-        go.transform.SetParent(transform, false);
-        go.hideFlags = HideFlags.HideAndDontSave;
-        labelRoot = go.transform;
+        labelRoot = t;
         basePos = new Vector3(0f, height, 0f);
-        labelRoot.localPosition = basePos;
 
-        var tmp = go.AddComponent<TextMeshPro>();
-        tmp.text = label;
-        tmp.fontSize = fontSize;
-        tmp.alignment = TextAlignmentOptions.Center;
-        tmp.color = new Color(0.18f, 0.89f, 0.9f);
-        tmp.fontStyle = FontStyles.Bold;
-        if (Application.isPlaying)
+        // 每次都把检视面板的值同步到 TextMeshPro（改检视面板也能即时生效）
+        var tmp = t.GetComponent<TextMeshPro>();
+        if (tmp != null)
         {
-            tmp.outlineWidth = 0.22f;
-            tmp.outlineColor = new Color32(8, 10, 22, 255);
+            tmp.text = label;
+            tmp.fontSize = Mathf.Max(fontSize, 3f);
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = new Color(0.18f, 0.89f, 0.9f);
+            tmp.fontStyle = FontStyles.Bold;
+            if (Application.isPlaying)
+            {
+                tmp.outlineWidth = 0.22f;
+                tmp.outlineColor = new Color32(8, 10, 22, 255);
+            }
+            tmp.rectTransform.sizeDelta = new Vector2(10f, 2.4f);
         }
-        tmp.rectTransform.sizeDelta = new Vector2(10f, 2.4f);
 
-        var mr = go.GetComponent<MeshRenderer>();
+        var mr = t.GetComponent<MeshRenderer>();
         if (mr != null) { mr.sortingLayerID = 0; mr.sortingOrder = sortingOrder; }
+    }
+
+    void OnDisable()
+    {
+        // 场景切换时清理动态创建的文字
+        if (labelRoot != null && !Application.isPlaying)
+            DestroyImmediate(labelRoot.gameObject);
+    }
+
+    void OnDestroy()
+    {
+        if (labelRoot != null)
+            Destroy(labelRoot.gameObject);
     }
 
     void Update()
