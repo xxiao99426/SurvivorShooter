@@ -21,3 +21,5 @@ MonoBehaviour:
   magazineSize: 0
   maxAmmo: 0
   fireRange: 1.5
+  barrelScale: 1.05
+  barrelRotation: 90

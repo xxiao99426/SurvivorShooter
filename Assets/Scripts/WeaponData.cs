@@ -30,4 +30,6 @@ public class WeaponData : ScriptableObject
     public float recoilAngle = 6f;         // 开火枪口上抬角度
     public float swayDamping = 10f;        // 瞄准迟滞跟随阻尼（越大越跟手，很大≈瞬间贴死）
     public Sprite barrelSprite;            // 持握枪图（武器层显示；为空则按武器类型回退）
+    public float barrelScale = 1f;         // 枪管缩放
+    public float barrelRotation = 0f;      // 枪管旋转角度（度）
 }

@@ -29,3 +29,5 @@ MonoBehaviour:
   homingStrength: 4
   pierceCount: 0
   explosionRadius: 3
+  barrelScale: 1.05
+  barrelRotation: 90

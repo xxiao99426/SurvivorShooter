@@ -892,6 +892,11 @@ public class PlayerController : MonoBehaviour
 
         // 精灵由 SpriteAnim 攻击帧控制显隐，这里只设图
         barrelSpriteRenderer.sprite = spr;
+
+        // 每把武器的枪管缩放/旋转独立可调（从 WeaponData 读，检视面板调）
+        float s = weapon.barrelScale > 0.001f ? weapon.barrelScale : 1f;
+        barrelSpriteRenderer.transform.localScale = new Vector3(s, s, 1f);
+        barrelSpriteRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, weapon.barrelRotation);
     }
     WeaponData CurrentWeapon
     {
