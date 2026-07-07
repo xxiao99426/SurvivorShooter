@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float moveAccel = 60f;   // 加速度（越大起步越快）
     [SerializeField] private float moveDecel = 50f;   // 减速度（越大急停越快）
+    [SerializeField] private float walkBobAmount = 0.13f;  // 走路上下挤压幅度
+    [SerializeField] private float walkTiltDegrees = 7f;   // 走路左右摇摆角度
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private Transform gunTransform;         // 枪管——跟鼠标转
@@ -144,16 +146,14 @@ public class PlayerController : MonoBehaviour
             float permAmmoMult = 1f + PermanentUpgradeConfig.GetTotalBonus(PermanentUpgradeConfig.PermType.Ammo);
             foreach (var weapon in allWeapons)
                 weaponAmmo[weapon.weaponType] = Mathf.RoundToInt(weapon.ammoCapacity * permAmmoMult);
-            // 装备：开局给已解锁的特殊枪
+            // 装备：给3把特殊枪初始弹药（调试阶段全开放）
             for (int si = 0; si < 3; si++)
             {
-                if (ArsenalPanel.IsSpecialWeaponUnlocked(si) || PlayerPrefs.GetInt("TrialWeapon_Active", 0) == 1)
+                if (specialWeapons != null && si < specialWeapons.Length && specialWeapons[si] != null)
                 {
-                    if (specialWeapons != null && si < specialWeapons.Length && specialWeapons[si] != null)
-                    {
-                        int initAmmo = specialWeapons[si].ammoCapacity;
-                        AddSpecialWeapon(si, initAmmo);
-                    }
+                    int initAmmo = specialWeapons[si].ammoCapacity;
+                    if (initAmmo <= 0) initAmmo = 30;
+                    AddSpecialWeapon(si, initAmmo);
                 }
             }
         }
@@ -605,9 +605,9 @@ public class PlayerController : MonoBehaviour
         {
             float w = Time.time * 11f;                              // 步频
             float bob = Mathf.Abs(Mathf.Sin(w));                   // 0..1 上下
-            targetScale.y = baseScale.y * (1f + bob * 0.13f);      // 抬起拉高（幅度加大）
-            targetScale.x = Mathf.Abs(baseScale.x) * (1f - bob * 0.07f); // 抬起时略收
-            walkTilt = Mathf.Sin(w * 0.5f) * 7f;                   // 左右摇摆 ±7°
+            targetScale.y = baseScale.y * (1f + bob * walkBobAmount);
+            targetScale.x = Mathf.Abs(baseScale.x) * (1f - bob * walkBobAmount * 0.5f);
+            walkTilt = Mathf.Sin(w * 0.5f) * walkTiltDegrees;
         }
 
         // 冲刺拉长
@@ -874,7 +874,9 @@ public class PlayerController : MonoBehaviour
         UpdateBarrelSprite();
     }
 
-    void UpdateBarrelSprite()
+    void UpdateBarrelSprite() { ApplyCurrentWeaponBarrel(); }
+    public void RestoreBarrelSprite() { ApplyCurrentWeaponBarrel(); }
+    void ApplyCurrentWeaponBarrel()
     {
         if (barrelSpriteRenderer == null) { Debug.LogWarning("Barrel: barrelSpriteRenderer is null"); return; }
         WeaponData weapon = CurrentWeapon;

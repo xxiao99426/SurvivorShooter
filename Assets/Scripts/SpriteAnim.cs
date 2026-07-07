@@ -26,6 +26,7 @@ public class SpriteAnim : MonoBehaviour
     private bool shooting;
     private float shootTimer;
     private bool dead;
+    private bool wasOverrideShoot;      // 这次射击是否临时覆盖了武器图（如刀）
 
     void Awake()
     {
@@ -54,7 +55,11 @@ public class SpriteAnim : MonoBehaviour
             if (shootTimer <= 0f)
             {
                 shooting = false;
-                // 武器层常驻可见——开火结束不再隐藏枪
+                // 如果这次是临时覆盖的武器图（如刀），恢复成当前武器的图
+                if (wasOverrideShoot && player != null)
+                {
+                    player.RestoreBarrelSprite();
+                }
             }
             return;
         }
@@ -62,11 +67,18 @@ public class SpriteAnim : MonoBehaviour
         // 状态切换（家场景无 PlayerController，自己读键盘）
         bool isMoving;
         if (player != null)
+        {
             isMoving = player.MoveInput.magnitude > 0.1f;
+        }
         else
         {
             var kb = UnityEngine.InputSystem.Keyboard.current;
-            isMoving = kb != null && (kb.wKey.isPressed || kb.aKey.isPressed || kb.sKey.isPressed || kb.dKey.isPressed || kb.upArrowKey.isPressed || kb.downArrowKey.isPressed || kb.leftArrowKey.isPressed || kb.rightArrowKey.isPressed);
+            bool left  = kb != null && (kb.aKey.isPressed || kb.leftArrowKey.isPressed);
+            bool right = kb != null && (kb.dKey.isPressed || kb.rightArrowKey.isPressed);
+            isMoving = left || right || (kb != null && (kb.wKey.isPressed || kb.sKey.isPressed || kb.upArrowKey.isPressed || kb.downArrowKey.isPressed));
+            // 家场景无 PlayerController，自己翻转向
+            if (left  && !right) sr.flipX = true;
+            if (right && !left)  sr.flipX = false;
         }
         if (isMoving)
             SwitchFrames(walkFrames, walkFPS);
@@ -105,6 +117,7 @@ public class SpriteAnim : MonoBehaviour
     {
         if (shootFrames == null || shootFrames.Length == 0) return;
         shooting = true;
+        wasOverrideShoot = (overrideSprite != null);
         if (duration > 0) shootTimer = duration;
         else shootTimer = shootDuration;
         sr.sprite = shootFrames[0];

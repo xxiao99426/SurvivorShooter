@@ -34,4 +34,4 @@ MonoBehaviour:
   swayDamping: 10
   barrelSprite: {fileID: 0}
   barrelScale: 1.05
-  barrelRotation: 0
+  barrelRotation: -90

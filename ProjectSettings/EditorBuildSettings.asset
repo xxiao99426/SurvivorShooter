@@ -15,5 +15,6 @@ EditorBuildSettings:
     path: Assets/home.unity
     guid: f36ba445b0fef774daec1b66126d6b94
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 6c0fbda3613175b4fb51a4d9de815782, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
