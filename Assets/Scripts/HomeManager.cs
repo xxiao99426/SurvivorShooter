@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using TMPro;
 
 public class HomeManager : MonoBehaviour
 {
@@ -12,7 +13,8 @@ public class HomeManager : MonoBehaviour
     [SerializeField] private GameObject upgradePanel;
     [SerializeField] private GameObject questPanel;
     [SerializeField] private GameObject equipmentPanel;
-    [SerializeField] private Text goldText;
+    [SerializeField] private TMP_Text goldText;
+    [SerializeField] private Sprite goldCoinIcon;      // 金币图标（拖入 icon_coin）
     [SerializeField] private GameObject[] interactables;
     [SerializeField] private Text hintText;               // 屏幕提示文字
 
@@ -24,7 +26,32 @@ public class HomeManager : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         if (goldText != null)
-            goldText.text = "Gold: " + PlayerPrefs.GetInt("Gold", 0);
+        {
+            // 创建金币图标（如果引用了图标且还没创建）
+            if (goldCoinIcon != null)
+            {
+                // 避免重复创建（场景切换导致 Awake 重走）
+                Transform existing = goldText.transform.parent.Find("GoldCoinIcon");
+                if (existing == null)
+                {
+                    GameObject iconObj = new GameObject("GoldCoinIcon", typeof(RectTransform), typeof(Image));
+                    RectTransform iconRT = iconObj.GetComponent<RectTransform>();
+                    iconRT.SetParent(goldText.transform.parent, false);
+                    iconRT.SetSiblingIndex(goldText.transform.GetSiblingIndex());
+                    iconRT.anchorMin = new Vector2(0, 1);
+                    iconRT.anchorMax = new Vector2(0, 1);
+                    iconRT.pivot = new Vector2(0, 1);
+                    iconRT.anchoredPosition = new Vector2(88, -43);
+                    iconRT.sizeDelta = new Vector2(30, 30);
+
+                    Image img = iconObj.GetComponent<Image>();
+                    img.sprite = goldCoinIcon;
+                    img.preserveAspect = true;
+                    img.raycastTarget = false;
+                }
+            }
+            goldText.text = "" + PlayerPrefs.GetInt("Gold", 0);
+        }
 
         if (arsenalPanel != null) arsenalPanel.SetActive(false);
         if (upgradePanel != null) upgradePanel.SetActive(false);
@@ -133,6 +160,6 @@ public class HomeManager : MonoBehaviour
     public void RefreshGold()
     {
         if (goldText != null)
-            goldText.text = "Gold: " + PlayerPrefs.GetInt("Gold", 0);
+            goldText.text = "" + PlayerPrefs.GetInt("Gold", 0);
     }
 }

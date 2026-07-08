@@ -56,7 +56,7 @@ public class EquipmentSlotsUI : MonoBehaviour
 
     void Start()
     {
-        ApplySizes();
+        // ApplySizes();  // 已弃用：改由场景里手动调 RectTransform，Play 时不再覆盖
 
         for (int i = 0; i < 3; i++)
         {

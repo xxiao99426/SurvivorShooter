@@ -62,7 +62,7 @@ public class ArsenalPanel : MonoBehaviour
 
     void Start()
     {
-        ApplySizes();
+        // ApplySizes();  // 已弃用：改由场景里手动调 RectTransform，Play 时不再覆盖
 
         for (int i = 0; i < weaponRows.Length; i++)
         {
@@ -83,12 +83,10 @@ public class ArsenalPanel : MonoBehaviour
         int maxWave = PlayerPrefs.GetInt("MaxWave", 0);
         fragmentText.text = "Shards: " + em.Fragment;
 
-        var sprites = weaponSprites;
-
         for (int i = 0; i < 3; i++)
         {
             bool owned = IsOwned(i);
-            if (weaponIcons[i] != null) weaponIcons[i].sprite = sprites[i];
+            // weaponIcons[i].sprite = sprites[i];  // 场景里已手动设好，代码不再覆盖
             if (weaponIcons[i] != null) weaponIcons[i].color = owned ? Color.white : new Color(0.3f, 0.3f, 0.3f);
             if (weaponNames[i] != null) weaponNames[i].text = names[i];
             if (weaponPrices[i] != null)
