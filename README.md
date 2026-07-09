@@ -47,7 +47,10 @@
 
 ## 📸 截图
 
-*（待补充）*
+![主界面](Screenshots/Main_interface.png)
+![战斗画面](Screenshots/Street.png)
+![Boss战](Screenshots/Boss.png)
+![家场景](Screenshots/HomeSence.png)
 
 ## 🚀 快速开始
 
